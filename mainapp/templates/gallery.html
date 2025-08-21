@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gallery{% endblock %}
+
+{% block content %}
+
+<!-- AOS & Lightbox CSS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" rel="stylesheet">
+
+<!-- Gallery Section -->
+<div class="container my-5">
+  <h3 class="text-center text-primary fw-bold mb-4">Gallery</h3>
+
+  <div class="row g-3">
+    {% for img in gallery %}
+    <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in">
+      <div class="card border-0 shadow-sm rounded-4">
+        <a href="{{ img.image.url }}" class="glightbox" data-gallery="gallery1" data-title="{{ img.caption }}">
+          <img src="{{ img.image.url }}" class="card-img-top img-fluid rounded" style="height: 300px; width:400px; object-fit: cover;" alt="{{ img.caption }}" loading="lazy">
+
+        </a>
+        {% if img.caption %}
+        <div class="card-body p-2">
+          <p class="small text-muted text-center">{{ img.caption }}</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% empty %}
+    <div class="text-center text-muted">No gallery images available.</div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- AOS & Lightbox JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+<script>
+  AOS.init();
+  const lightbox = GLightbox({ selector: '.glightbox' });
+</script>
+
+{% endblock %}

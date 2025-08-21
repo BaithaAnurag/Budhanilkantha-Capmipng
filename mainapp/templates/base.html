@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>  
+  <meta charset="UTF-8">
+  <title>{% block title %}Budhanilkantha Camping{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+  
+<!-- Before </body> -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <style>
+
+   html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow-x: hidden;
+    }
+    .carousel,
+    .carousel-inner,
+    .carousel-item,
+    .carousel-item img {
+      height: 100vh;
+    }
+    .carousel-item img {
+      object-fit: cover;
+    }
+  .page-transition {
+    opacity: 1;
+    transition: opacity 0.5s ease;
+  }
+
+  .fade-out {
+    opacity: 0;
+  }
+</style>
+
+</head>
+<body class="d-flex flex-column min-vh-100 page-transition">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<!-- Loader -->
+<div id="loader" class="position-fixed top-0 start-0 w-100 h-100 bg-white d-flex justify-content-center align-items-center" style="z-index: 1050;">
+  <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-lg p-2 mb-2">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">Budhanilkantha Camping</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      
+      <!-- Close Button -->
+      <div class="d-lg-none text-end mb-3">
+        <button class="btn btn-light btn-sm me-2" id="closeNav">Close ✖️</button>
+      </div>
+
+      <ul class="navbar-nav ms-auto text-center">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/booking/">Booking</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gallry/">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="/contact/">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="/about/">About Us</a></li>
+        <li class="nav-item"><a href="{% url 'pricing' %}" class="nav-link">Pricing</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Add this just before closing </body> tag -->
+<script>
+  document.getElementById('closeNav').addEventListener('click', function() {
+    var navbarCollapse = document.getElementById('navbarNav');
+    var collapse = bootstrap.Collapse.getOrCreateInstance(navbarCollapse);
+    collapse.hide();
+  });
+</script>
+
+
+<!-- Main Content -->
+<main class="container flex-grow-1 py-4">
+  {% block content %}
+  {% endblock %}
+</main>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3 mt-auto">
+  <p class="mb-0">&copy; 2025 Budhanilkantha Camping. All rights reserved.</p>
+</footer>
+
+<script>
+  window.addEventListener('pageshow', function(event) {
+    if (event.persisted) {
+      document.body.classList.add('fade-out');
+      setTimeout(() => {
+        document.body.classList.remove('fade-out');
+      }, 50);
+    }
+  });
+</script>
+
+
+<script>
+  window.addEventListener("load", function () {
+    const loader = document.getElementById("loader");
+    if (loader) {
+      loader.style.transition = "opacity 0.5s ease";
+      loader.style.opacity = "0";
+      setTimeout(() => loader.remove(), 500);  // Fully remove after fade-out
+    }
+  });
+</script>
+
+<script>
+  // Start with page hidden
+  document.body.classList.add("fade-out");
+
+  window.addEventListener("load", () => {
+    // Remove fade-out so it fades IN every time
+    setTimeout(() => {
+      document.body.classList.remove("fade-out");
+    }, 50);
+  });
+
+  // Fade out and navigate on link click
+  document.addEventListener("DOMContentLoaded", function () {
+    const links = document.querySelectorAll("a:not([target='_blank']):not([href^='#']):not([href^='javascript:'])");
+
+    links.forEach(link => {
+      link.addEventListener("click", function (e) {
+        if (link.hostname !== window.location.hostname) return;
+
+        e.preventDefault();
+        const href = link.href;
+
+        document.body.classList.add("fade-out");
+        setTimeout(() => {
+          window.location.href = href;
+        }, 500);
+      });
+    });
+  });
+</script>
+
+
+
+<!-- Bootstrap Bundle JS (includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

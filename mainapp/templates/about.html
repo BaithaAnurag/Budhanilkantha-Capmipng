@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - Budhanilkantha Camping{% endblock %}
+
+{% block content %}
+<style>
+  .about-section {
+    background: linear-gradient(135deg, #e9f0ff, #fdfdfd);
+    padding: 60px 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .about-heading {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .about-heading::after {
+    content: "";
+    width: 60px;
+    height: 4px;
+    background-color: #0d6efd;
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .about-paragraph {
+    font-size: 1.1rem;
+    color: #444;
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .highlight {
+    color: #0d6efd;
+    font-weight: 600;
+  }
+</style>
+
+<div class="container my-5">
+  <div class="about-section">
+    <h1 class="about-heading">About Budhanilkantha Camping</h1>
+    <p class="about-paragraph">
+      Welcome to <span class="highlight">Budhanilkantha Camping</span> — your perfect escape from the city. Nestled in the serene hills just outside Kathmandu, our campsite offers an immersive experience in nature, where fresh air, stunning views, and warm hospitality await you.
+    </p>
+    <p class="about-paragraph mt-4">
+      Whether you're looking to relax under the stars, gather around a bonfire with friends, or go on a peaceful hike at sunrise, our campsite has it all. We provide safe and clean tent accommodations, home-cooked meals, and the warmth of a close-knit outdoor community.
+    </p>
+    <p class="about-paragraph mt-4">
+      Perfect for <span class="highlight">couples, solo travelers, and groups</span>, Budhanilkantha Camping is more than just a place to stay — it's a place to connect, unwind, and recharge. Join us and create memories that will last a lifetime.
+    </p>
+    <div class="text-center mt-5">
+      <a href="{% url 'booking' %}" class="btn btn-primary btn-lg">Book Your Adventure</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
